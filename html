@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocean Quest</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menuScreen" class="screen">
+    <div class="menuBox">
+        <h1>🌊 Ocean Quest</h1>
+        <p>
+            Dive beneath the waves and search for the hidden Sunfish.
+            Watch out for patrolling sharks! Select a difficulty to begin:
+        </p>
+        
+        <div class="difficulty-container">
+            <button class="diffBtn easy" data-speed="2">Easy</button>
+            <button class="diffBtn medium active" data-speed="4.5">Medium</button>
+            <button class="diffBtn hard" data-speed="7.5">Hard</button>
+        </div>
+
+        <button id="startBtn">Start Adventure</button>
+    </div>
+</div>
+
+<div id="gameScreen" class="screen hidden">
+    <div id="ui">
+        <div id="objective">🎯 Find the Sunfish</div>
+    </div>
+
+    <div id="gameArea">
+        <div class="bubble" style="left:10%; animation-delay:0s;"></div>
+        <div class="bubble" style="left:25%; animation-delay:2s;"></div>
+        <div class="bubble" style="left:45%; animation-delay:1s;"></div>
+        <div class="bubble" style="left:70%; animation-delay:3s;"></div>
+        <div class="bubble" style="left:90%; animation-delay:1.5s;"></div>
+
+        <div id="player"></div>
+
+        <div class="shark"></div>
+        <div class="shark"></div>
+        <div class="shark"></div>
+
+        <div id="sunfish"></div>
+    </div>
+</div>
+
+<div id="defeatScreen" class="screen hidden">
+    <div class="menuBox">
+        <h1 class="defeat-title">🦈 Game Over!</h1>
+        <p>A shark caught you! Don't lose hope, try again.</p>
+        <button id="retryBtn">Try Again</button>
+        <button class="backToMenuBtn">Main Menu</button>
+    </div>
+</div>
+
+<div id="victoryScreen" class="screen hidden">
+    <div class="menuBox">
+        <h1>🏆 Congratulations!</h1>
+        <p>You found the Sunfish!</p>
+        <button id="playAgainBtn">Play Again</button>
+        <button class="backToMenuBtn">Main Menu</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop></audio>
+<audio id="winSound"></audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
