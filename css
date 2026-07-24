@@ -1,0 +1,253 @@
+/* =========================================
+   GLOBAL
+========================================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   SCREENS
+========================================= */
+.screen{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.hidden{
+    display:none !important;
+}
+
+/* =========================================
+   MAIN MENU & UI BOXES
+========================================= */
+#menuScreen{
+    background:linear-gradient(to bottom, #75d9ff, #1184d8);
+}
+
+.menuBox{
+    width:500px;
+    max-width:90%;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.25);
+}
+
+.menuBox h1{
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+.menuBox p{
+    font-size:18px;
+    margin-bottom:25px;
+    line-height:1.5;
+    color: #333;
+}
+
+/* =========================================
+   DIFFICULTY BUTTONS
+========================================= */
+.difficulty-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.diffBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #e0e0e0;
+    color: #333;
+    border-radius: 8px;
+    opacity: 0.6;
+}
+
+.diffBtn:hover {
+    background: #d0d0d0;
+    opacity: 0.8;
+}
+
+.diffBtn.active {
+    opacity: 1;
+    font-weight: bold;
+    outline: 3px solid #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.diffBtn.easy.active { background: #2ec4b6; color: white; }
+.diffBtn.medium.active { background: #ff9f1c; color: white; }
+.diffBtn.hard.active { background: #e71d36; color: white; }
+
+/* =========================================
+   STANDARD BUTTONS
+========================================= */
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    background:#0077be;
+    color:white;
+    transition:.25s;
+    margin:10px;
+}
+
+button:hover{
+    background:#005f99;
+    transform:scale(1.05);
+}
+
+#startBtn {
+    background: #00b4d8;
+    width: 80%;
+    font-weight: bold;
+}
+
+/* =========================================
+   GAME AREA
+========================================= */
+#gameScreen{
+    position:relative;
+}
+
+#gameArea{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    background:linear-gradient(to bottom, #93edff 0%, #4dc8ff 25%, #0094da 60%, #005f99 100%);
+}
+
+#ui{
+    position:absolute;
+    top:20px;
+    left:20px;
+    z-index:500;
+    color:white;
+    font-size:28px;
+    font-weight:bold;
+    text-shadow:2px 2px 4px black;
+}
+
+/* =========================================
+   SPRITES (PLAYER, SHARK, FISH)
+========================================= */
+#player{
+    width:120px;
+    height:120px;
+    position:absolute;
+    left:120px;
+    top:120px;
+    background-image:url("https://i.postimg.cc/RVX8qHxb/Chat-GPT-Image-Jun-5-2026-09-35-47-PM.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    z-index:100;
+}
+
+.shark {
+    width: 140px;
+    height: 140px;
+    position: absolute;
+    z-index: 90;
+    
+    /* SHARK IMAGE LINK LOADED HERE */
+    background-image: url("https://i.postimg.cc/yYdQBNfp/Chat-GPT-Image-Jun-12-2026-09-19-46-PM.png");
+    
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+#sunfish{
+    width:170px;
+    height:170px;
+    position:absolute;
+    background-image:url("https://i.postimg.cc/85QB6pm8/Chat-GPT-Image-Jun-12-2026-07-34-24-PM-Photoroom.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    animation:fishFloat 3s ease-in-out infinite;
+}
+
+@keyframes fishFloat{
+    0% { transform:translateY(0px); }
+    50% { transform:translateY(-15px); }
+    100% { transform:translateY(0px); }
+}
+
+/* =========================================
+   BUBBLES
+========================================= */
+.bubble{
+    position:absolute;
+    bottom:-60px;
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:rgba(255,255,255,.55);
+    animation:bubbles 8s linear infinite;
+}
+
+.bubble::after{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:10px;
+    left:3px;
+    top:3px;
+    border-radius:50%;
+    background:rgba(255,255,255,.35);
+}
+
+@keyframes bubbles{
+    0%{ transform:translateY(0); opacity:0; }
+    10%{ opacity:1; }
+    100%{ transform:translateY(-120vh); opacity:0; }
+}
+
+/* =========================================
+   DEFEAT & VICTORY SCREENS
+========================================= */
+#defeatScreen {
+    background: linear-gradient(to bottom, #1a0000, #4a0000);
+}
+.defeat-title {
+    color: #e71d36;
+}
+
+#victoryScreen{
+    background:linear-gradient(to bottom, #0c6ea8, #003b63);
+}
+#victoryScreen h1{
+    color:#0077be;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media(max-width:900px){
+    #player{ width:90px; height:90px; }
+    .shark { width: 100px; height: 100px; }
+    #sunfish{ width:130px; height:130px; }
+    .menuBox h1{ font-size:35px; }
+}
